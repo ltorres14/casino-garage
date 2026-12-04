@@ -1,0 +1,30 @@
+{
+  "name": "@casino-garage/web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
+    "test": "tsx --test src/games/slots/logic/simulation.test.ts src/theme-adapter.test.ts src/assets-manifest.test.ts"
+  },
+  "dependencies": {
+    "@casino-garage/assets": "*",
+    "@casino-garage/theme": "*",
+    "@casino-garage/shared": "*",
+    "@pixi/react": "9.0.0",
+    "gsap": "3.15.1",
+    "pixi.js": "8.23.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "7.18.7",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.3.1",
+    "vite": "8.4.1"
+  }
+}

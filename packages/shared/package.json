@@ -1,0 +1,11 @@
+{
+  "name": "@casino-garage/shared",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": { "./slot-grid": "./src/slot-grid.ts" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

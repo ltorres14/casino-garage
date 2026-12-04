@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "branding": { "logo": { "id": "the-garage-pub-logo", "name": "The Garage Pub", "path": "branding/the-garage-pub-logo.webp", "format": "webp" } },
+  "slots": { "symbols": [
+    { "id": "accordion", "name": "Accordion", "path": "slots/symbols/accordion.webp", "format": "webp", "width": 512, "height": 512 },
+    { "id": "bar-counter", "name": "Bar Counter", "path": "slots/symbols/bar-counter.webp", "format": "webp", "width": 512, "height": 512 },
+    { "id": "beer-barrel", "name": "Beer Barrel", "path": "slots/symbols/beer-barrel.webp", "format": "webp", "width": 512, "height": 512 },
+    { "id": "beer-bottle", "name": "Beer Bottle", "path": "slots/symbols/beer-bottle.webp", "format": "webp", "width": 512, "height": 512 },
+    { "id": "beer-mug", "name": "Beer Mug", "path": "slots/symbols/beer-mug.webp", "format": "webp", "width": 512, "height": 512 },
+    { "id": "cigar", "name": "Cigar", "path": "slots/symbols/cigar.webp", "format": "webp", "width": 512, "height": 512 },
+    { "id": "cigarette", "name": "Cigarette", "path": "slots/symbols/cigarette.webp", "format": "webp", "width": 512, "height": 512 },
+    { "id": "jukebox", "name": "Jukebox", "path": "slots/symbols/jukebox.webp", "format": "webp", "width": 512, "height": 512 },
+    { "id": "tequila-bottle", "name": "Tequila Bottle", "path": "slots/symbols/tequila-bottle.webp", "format": "webp", "width": 512, "height": 512 },
+    { "id": "tequila-shot", "name": "Tequila Shot", "path": "slots/symbols/tequila-shot.webp", "format": "webp", "width": 512, "height": 512 },
+    { "id": "waitress", "name": "Waitress", "path": "slots/symbols/waitress.webp", "format": "webp", "width": 512, "height": 512 },
+    { "id": "whiskey-glass", "name": "Whiskey Glass", "path": "slots/symbols/whiskey-glass.webp", "format": "webp", "width": 512, "height": 512 },
+    { "id": "garage-logo-red", "name": "Garage Mark Red", "path": "slots/symbols/garage-logo-red.webp", "format": "webp", "width": 512, "height": 512 },
+    { "id": "garage-logo-gold", "name": "Garage Mark Gold", "path": "slots/symbols/garage-logo-gold.webp", "format": "webp", "width": 512, "height": 512 },
+    { "id": "garage-logo-blue", "name": "Garage Mark Blue", "path": "slots/symbols/garage-logo-blue.webp", "format": "webp", "width": 512, "height": 512 },
+    { "id": "garage-logo-silver", "name": "Garage Mark Silver", "path": "slots/symbols/garage-logo-silver.webp", "format": "webp", "width": 512, "height": 512 },
+    { "id": "garage-logo-black", "name": "Garage Mark Black", "path": "slots/symbols/garage-logo-black.webp", "format": "webp", "width": 512, "height": 512 }
+  ] }
+}

@@ -1,0 +1,66 @@
+# Dependencias y compilados
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+build/
+**/build/
+coverage/
+**/coverage/
+.vite/
+**/.vite/
+*.tsbuildinfo
+
+# Entorno y secretos (la plantilla sí se versiona)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+.ssh/
+id_rsa
+id_ed25519
+
+# Datos locales y respaldos
+apps/api/data/
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.bak
+*.backup
+
+# Registros, cachés y temporales
+*.log
+logs/
+.cache/
+tmp/
+temp/
+*.tmp
+*.temp
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editor y sistema operativo
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Artefactos locales de Codex y empaques
+.codex-remote-attachments/
+*.tar.gz
+*.zip
+
+# Maestros multimedia locales; sólo se conserva el marcador de estructura.
+packages/assets/source/*
+!packages/assets/source/.gitkeep
