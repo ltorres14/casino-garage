@@ -1,7 +1,7 @@
 import { Application, Assets, BlurFilter, Container, Graphics, Sprite, Texture } from 'pixi.js';
 import { gsap } from 'gsap';
 import { theme, toPixiPalette } from '@casino-garage/theme';
-import { SLOT_COLUMNS, SLOT_ROWS, slotSymbols } from '../config/game.js';
+import { SLOT_COLUMNS, SLOT_PRESENTATION, SLOT_ROWS, slotSymbols } from '../config/game.js';
 import { slotAnimation } from '../config/animation.js';
 import type { SlotGrid, SlotSymbol } from '../types.js';
 
@@ -78,7 +78,7 @@ export class SlotMachine {
     if (!width || !height) return;
     this.app.renderer.resize(width, height);
     this.cellWidth = width / SLOT_COLUMNS;
-    this.cellHeight = Math.min(height / 3.25, this.cellWidth * 1.15);
+    this.cellHeight = Math.min(height / (SLOT_ROWS + 0.22), this.cellWidth * 1.45);
     this.viewportOffset = (height - this.cellHeight * SLOT_ROWS) / 2;
     this.reels.forEach((reel, column) => { reel.container.x = column * this.cellWidth; reel.mask.clear().rect(0, this.viewportOffset, this.cellWidth, this.cellHeight * SLOT_ROWS).fill(0xffffff); });
     this.drawGrid(this.currentGrid); this.drawCenterLine();
@@ -87,7 +87,7 @@ export class SlotMachine {
   private makeSymbol(symbol: SlotSymbol): Container {
     if (!symbol.source) return createPlaceholder(symbol, this.cellWidth, this.cellHeight);
     const sprite = new Sprite(Texture.from(symbol.source));
-    const scale = Math.min((this.cellWidth * 0.8) / sprite.texture.width, (this.cellHeight * 0.8) / sprite.texture.height);
+    const scale = Math.min((this.cellWidth * SLOT_PRESENTATION.symbolFill) / sprite.texture.width, (this.cellHeight * SLOT_PRESENTATION.symbolFill) / sprite.texture.height);
     sprite.scale.set(scale); sprite.x = (this.cellWidth - sprite.width) / 2; sprite.y = (this.cellHeight - sprite.height) / 2;
     return sprite;
   }
@@ -144,7 +144,8 @@ export class SlotMachine {
     if (this.options.reducedMotion || !this.cellWidth) return;
     const y = this.viewportOffset + this.cellHeight;
     const glows = this.reels.map((_, column) => { const glow = new Graphics().roundRect(column * this.cellWidth + 8, y + 8, this.cellWidth - 16, this.cellHeight - 16, 14).stroke({ color: pixiTheme.win, width: 5, alpha: 0.95 }); this.highlights.addChild(glow); return glow; });
-    Array.from({ length: 18 }, (_, index) => { const particle = new Graphics().circle(0, 0, 2 + (index % 3)).fill(index % 2 ? pixiTheme.particle : pixiTheme.win); particle.x = this.cellWidth * 1.5; particle.y = y + this.cellHeight / 2; this.particles.addChild(particle); gsap.to(particle, { x: particle.x + (index - 9) * 18, y: particle.y - 35 - (index % 5) * 18, alpha: 0, duration: theme.motion.durations.slow + (index % 3) * 0.1, ease: theme.motion.easing.standard }); });
+    const sparkCount = theme.effects.controls.sparkCount ?? 18;
+    Array.from({ length: sparkCount }, (_, index) => { const particle = new Graphics().circle(0, 0, 2 + (index % 3)).fill(index % 2 ? pixiTheme.particle : pixiTheme.win); particle.x = this.cellWidth * 1.5; particle.y = y + this.cellHeight / 2; this.particles.addChild(particle); gsap.to(particle, { x: particle.x + (index - sparkCount / 2) * 18, y: particle.y - 35 - (index % 5) * 18, alpha: 0, duration: theme.motion.durations.slow + (index % 3) * 0.1, ease: theme.motion.easing.standard }); });
     gsap.to(glows, { alpha: 0.2, duration: 0.42, repeat: 3, yoyo: true, ease: 'sine.inOut' });
   }
   private clearEffects(): void { gsap.killTweensOf(this.highlights.children); gsap.killTweensOf(this.particles.children); this.highlights.removeChildren(); this.particles.removeChildren(); }

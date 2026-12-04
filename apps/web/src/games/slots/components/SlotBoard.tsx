@@ -22,5 +22,5 @@ export function SlotBoard({ grid, reducedMotion, controllerRef }: SlotBoardProps
     return () => { disposed = true; controllerRef.current = null; machine.destroy(); };
   }, [controllerRef, grid, reducedMotion]);
 
-  return <div ref={hostRef} className="slot-board" role="img" aria-label="Tablero de tragamonedas de cinco carretes por tres filas" />;
+  return <div ref={hostRef} className="slot-board" role="img" aria-label="Tablero de tragamonedas de tres carretes por cinco filas" />;
 }

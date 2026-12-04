@@ -35,7 +35,7 @@ No se deben subir `.env`, bases SQLite locales, credenciales ni llaves privadas.
 
 ## Diseño y recursos compartidos
 
-La identidad se consume desde `@casino-garage/theme`; `packages/assets/manifest.json` declara el logo principal y 17 símbolos WebP publicados desde `@casino-garage/assets`. La demostración adapta el canvas Pixi a cambios de tamaño y orientación sin recargar.
+La identidad se consume desde `@casino-garage/theme`; `packages/assets/manifest.json` declara el logo principal y 17 símbolos WebP publicados desde `@casino-garage/assets`. La demostración Mobile First presenta 3 columnas × 5 filas, adapta el canvas Pixi a cambios de tamaño y orientación sin recargar, y ofrece simulación aleatoria o una demo programada identificada explícitamente como simulada.
 
 ## Producción
 

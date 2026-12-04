@@ -34,6 +34,10 @@ Barlow Condensed es la familia de encabezados y juego; Inter la de interfaz. Act
 
 Una prueba de integración demuestra que el token semántico de acento deriva tanto una variable CSS como el número Pixi usado para presentar los símbolos WebP oficiales.
 
+## Movimiento y demostración
+
+Las chispas de celebración, los reflejos, la iluminación perimetral y las duraciones se derivan de `garage-bar.json`. La geometría, el llenado de símbolos y los intervalos permitidos del modo programado viven en `packages/shared/config/slot-grid.json`. El modo `AZAR` conserva resultados independientes; `DEMO` declara visualmente que sus combinaciones ganadoras están programadas y simuladas.
+
 ## Cambiar o crear tema
 
 1. Añadir un JSON completo en `packages/theme/themes/`.

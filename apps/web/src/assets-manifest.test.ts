@@ -9,8 +9,8 @@ test('el manifest oficial declara logo y diecisiete símbolos WebP', () => {
   assert.equal(resolveAssetPath(assetManifest.slots.symbols[0]!), '/assets/slots/symbols/accordion.webp');
 });
 
-test('la demostración consume una cuadrícula configurable de cinco por tres', () => {
-  assert.equal(SLOT_ROWS, 3);
-  assert.equal(SLOT_COLUMNS, 5);
+test('la demostración consume una cuadrícula configurable de tres por cinco', () => {
+  assert.equal(SLOT_ROWS, 5);
+  assert.equal(SLOT_COLUMNS, 3);
   assert.equal(slotSymbols.length, 17);
 });

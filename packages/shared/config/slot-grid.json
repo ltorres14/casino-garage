@@ -1,1 +1,15 @@
-{"rows":3,"columns":5,"visibleSymbols":15,"activeLine":"center"}
+{
+  "rows": 5,
+  "columns": 3,
+  "visibleSymbols": 15,
+  "activeLine": "center",
+  "presentation": {
+    "aspectRatio": "3 / 5",
+    "symbolFill": 0.9,
+    "minimumCellSize": 64
+  },
+  "demo": {
+    "scheduledIntervals": [3, 4, 5],
+    "winningSymbolId": "garage-logo-gold"
+  }
+}

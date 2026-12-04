@@ -11,7 +11,9 @@ Casino Garage es un monorepo npm workspaces:
 
 ## Tragamonedas visual
 
-`games/slots` separa simulación, configuración de animación, componentes React y renderizador Pixi. `slot-grid.json` define las 3 filas y 5 columnas; `SlotMachine` precarga sólo las rutas declaradas por el manifiesto y libera ticker, observador de tamaño, filtros y tweens al desmontarse. El estado React sólo orquesta giro, overlay y créditos ficticios de la demostración.
+`games/slots` separa simulación, configuración de animación, componentes React y renderizador Pixi. `slot-grid.json` define las 5 filas y 3 columnas, su relación visual y los intervalos 3/4/5 del modo programado; `SlotMachine` precarga sólo las rutas declaradas por el manifiesto y libera ticker, observador de tamaño, filtros y tweens al desmontarse. El estado React sólo orquesta giro, overlay y créditos ficticios de la demostración.
+
+La interfaz es Mobile First: el gabinete 3×5 consume el área útil vertical, aplica `safe-area-inset-*` y oculta los paneles ornamentales antes de tablet. En escritorio los paneles vuelven a acompañar al tablero sin gobernar su dimensión.
 
 La demo usa SQLite en un volumen Docker. El futuro flujo de giro será transaccional: validar sesión y saldo ficticio, debitar costo, generar y registrar resultado, acreditar premio, devolver comprobante idempotente. El navegador nunca será fuente de verdad.
 
