@@ -3,7 +3,7 @@ import { gsap } from 'gsap';
 import { theme, toPixiPalette } from '@casino-garage/theme';
 import { activeRow, SLOT_COLUMNS, SLOT_PRESENTATION, SLOT_ROWS, slotSymbols } from '../config/game.js';
 import { slotAnimation } from '../config/animation.js';
-import { getCellBounds, type CellPosition } from './boardGeometry.js';
+import { getCelebrationGeometry, getCellBounds, type CellPosition } from './boardGeometry.js';
 import type { SlotGrid, SlotSymbol } from '../types.js';
 
 type Reel = { container: Container; strip: Container; mask: Graphics; blur: BlurFilter; velocity: number; offset: number };
@@ -38,6 +38,8 @@ export class SlotMachine {
   private centerLine?: Graphics;
   private highlights = new Container();
   private particles = new Container();
+  private celebrationCells: CellPosition[] = [];
+  private celebrationActive = false;
   private currentGrid: SlotGrid = [];
   private readonly resizeObserver = new ResizeObserver(() => this.resize());
   private ticker?: () => void;
@@ -53,7 +55,7 @@ export class SlotMachine {
     const sources = [...initialGrid.flat(), ...slotSymbols].map((symbol) => symbol.source).filter((source): source is string => Boolean(source));
     if (sources.length) await Assets.load(sources);
     this.app = new Application();
-    await this.app.init({ backgroundAlpha: 0, antialias: true, resizeTo: this.host, resolution: Math.min(window.devicePixelRatio || 1, this.options.maxDpr), autoDensity: true });
+    await this.app.init({ backgroundAlpha: 0, antialias: true, resolution: Math.min(window.devicePixelRatio || 1, this.options.maxDpr), autoDensity: true });
     this.host.appendChild(this.app.canvas);
     this.stage = new Container();
     this.app.stage.addChild(this.stage);
@@ -82,7 +84,7 @@ export class SlotMachine {
     this.cellHeight = Math.min(height / (SLOT_ROWS + 0.22), this.cellWidth * 1.45);
     this.viewportOffset = (height - this.cellHeight * SLOT_ROWS) / 2;
     this.reels.forEach((reel, column) => { reel.container.x = column * this.cellWidth; reel.mask.clear().rect(0, this.viewportOffset, this.cellWidth, this.cellHeight * SLOT_ROWS).fill(0xffffff); });
-    this.drawGrid(this.currentGrid); this.drawCenterLine();
+    this.drawGrid(this.currentGrid); this.drawCenterLine(); this.redrawCelebration();
   }
 
   private makeSymbol(symbol: SlotSymbol): Container {
@@ -102,7 +104,7 @@ export class SlotMachine {
 
   private drawCenterLine(): void {
     if (!this.stage || !this.cellWidth) return;
-    this.centerLine?.destroy();
+    if (this.centerLine) { gsap.killTweensOf(this.centerLine); this.centerLine.destroy(); }
     const bounds = getCellBounds(this.boardMetrics(), { row: activeRow(), column: 0 });
     this.centerLine = new Graphics().roundRect(4, bounds.y + 4, bounds.width * SLOT_COLUMNS - 8, bounds.height - 8, 13).stroke({ color: pixiTheme.centerLine, width: 3, alpha: theme.effects.opacities.metal }).fill({ color: pixiTheme.centerLine, alpha: 0.06 });
     this.stage.addChildAt(this.centerLine, SLOT_COLUMNS);
@@ -112,7 +114,7 @@ export class SlotMachine {
 
   public async spin(finalGrid: SlotGrid): Promise<void> {
     if (this.spinning) return;
-    this.spinning = true; this.clearEffects();
+    this.spinning = true; this.celebrationCells = []; this.celebrationActive = false; this.clearEffects();
     const multiplier = this.options.reducedMotion ? slotAnimation.reducedMotionMultiplier : 1;
     const timeline = gsap.timeline();
     this.reels.forEach((reel, column) => {
@@ -143,17 +145,21 @@ export class SlotMachine {
 
   public celebrate(winningCells: readonly CellPosition[]): void {
     if (this.options.reducedMotion || !this.cellWidth) return;
-    const cells = winningCells.map((position) => getCellBounds(this.boardMetrics(), position));
-    const glows = cells.map((bounds) => { const inset = Math.min(bounds.width, bounds.height) * 0.08; const glow = new Graphics().roundRect(bounds.x + inset, bounds.y + inset, bounds.width - inset * 2, bounds.height - inset * 2, Math.min(14, bounds.width * 0.14)).stroke({ color: pixiTheme.win, width: Math.max(3, bounds.width * 0.05), alpha: 0.95 }); this.highlights.addChild(glow); return glow; });
-    if (!cells.length) return;
-    const particleOrigin = cells.reduce((origin, bounds) => ({ x: origin.x + bounds.x + bounds.width / 2, y: origin.y + bounds.y + bounds.height / 2 }), { x: 0, y: 0 });
-    particleOrigin.x /= cells.length; particleOrigin.y /= cells.length;
+    this.celebrationCells = [...winningCells]; this.celebrationActive = true; this.redrawCelebration();
+  }
+  private redrawCelebration(): void {
+    if (!this.celebrationCells.length) return;
+    this.clearEffects();
+    const { frames, particleOrigin } = getCelebrationGeometry(this.boardMetrics(), this.celebrationCells);
+    const glows = frames.map((bounds) => { const inset = Math.min(bounds.width, bounds.height) * 0.08; const glow = new Graphics().roundRect(bounds.x + inset, bounds.y + inset, bounds.width - inset * 2, bounds.height - inset * 2, Math.min(14, bounds.width * 0.14)).stroke({ color: pixiTheme.win, width: Math.max(3, bounds.width * 0.05), alpha: this.celebrationActive ? 0.95 : 0.2 }); this.highlights.addChild(glow); return glow; });
+    if (!this.celebrationActive || !frames.length) return;
     const sparkCount = theme.effects.controls.sparkCount ?? 18;
     Array.from({ length: sparkCount }, (_, index) => { const particle = new Graphics().circle(0, 0, 2 + (index % 3)).fill(index % 2 ? pixiTheme.particle : pixiTheme.win); particle.x = particleOrigin.x; particle.y = particleOrigin.y; this.particles.addChild(particle); gsap.to(particle, { x: particle.x + (index - sparkCount / 2) * 18, y: particle.y - 35 - (index % 5) * 18, alpha: 0, duration: theme.motion.durations.slow + (index % 3) * 0.1, ease: theme.motion.easing.standard }); });
-    gsap.to(glows, { alpha: 0.2, duration: 0.42, repeat: 3, yoyo: true, ease: 'sine.inOut' });
+    gsap.to(glows, { alpha: 0.2, duration: 0.42, repeat: 3, yoyo: true, ease: 'sine.inOut', onComplete: () => { this.celebrationActive = false; this.clearParticles(); } });
   }
   private boardMetrics() { return { columns: SLOT_COLUMNS, rows: SLOT_ROWS, cellWidth: this.cellWidth, cellHeight: this.cellHeight, viewportOffset: this.viewportOffset }; }
-  private clearEffects(): void { gsap.killTweensOf(this.highlights.children); gsap.killTweensOf(this.particles.children); this.highlights.removeChildren(); this.particles.removeChildren(); }
+  private clearParticles(): void { gsap.killTweensOf(this.particles.children); this.particles.removeChildren().forEach((particle) => particle.destroy()); }
+  private clearEffects(): void { gsap.killTweensOf(this.highlights.children); this.highlights.removeChildren().forEach((highlight) => highlight.destroy()); this.clearParticles(); }
   public destroy(): void {
     this.resizeObserver.disconnect();
     this.clearEffects();
