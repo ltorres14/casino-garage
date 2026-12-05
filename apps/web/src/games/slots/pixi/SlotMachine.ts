@@ -98,7 +98,7 @@ export class SlotMachine {
   private drawGrid(grid: SlotGrid): void { if (this.cellWidth && grid.length) this.reels.forEach((reel, column) => this.drawReel(reel, grid.map((row) => row[column]!).concat(grid.map((row) => row[column]!)))); }
   private drawReel(reel: Reel, symbols: SlotSymbol[]): void {
     reel.strip.removeChildren();
-    symbols.forEach((symbol, index) => { const display = this.makeSymbol(symbol); display.y += index * this.cellHeight; reel.strip.addChild(display); });
+    symbols.forEach((symbol, index) => { const y = index * this.cellHeight; const inset = Math.max(3, this.cellWidth * 0.035); const cell = new Graphics().roundRect(inset, y + inset, this.cellWidth - inset * 2, this.cellHeight - inset * 2, Math.min(12, this.cellWidth * 0.1)).fill({ color: pixiTheme.reel, alpha: 0.96 }).stroke({ color: pixiTheme.highlight, width: Math.max(1.5, this.cellWidth * 0.018), alpha: 0.44 }); const display = this.makeSymbol(symbol); display.y += y; reel.strip.addChild(cell, display); });
     reel.offset = 0; reel.strip.y = this.viewportOffset;
   }
 

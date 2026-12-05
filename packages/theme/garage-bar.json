@@ -1,13 +1,13 @@
 {
   "id": "garage-bar",
   "name": "THE GARAGE PUB",
-  "style": "industrial vintage",
+  "style": "amber neon arcade",
   "colors": {
     "primitive": { "background": "#101010", "surface": "#1C1C1C", "surfaceSecondary": "#2B2B2B", "primary": "#D95D20", "primaryHover": "#F07828", "primaryDark": "#A63C16", "brandAccent": "#C51F26", "metallic": "#B8BCC2", "textPrimary": "#F2F0EB", "goldAccent": "#D4A24C" },
     "semantic": { "page": "#101010", "surface": "#1C1C1C", "reel": "#2B2B2B", "text": "#F2F0EB", "textMuted": "#B8BCC2", "accent": "#D95D20", "accentStrong": "#F07828", "accentDark": "#A63C16", "brand": "#C51F26", "metal": "#B8BCC2", "highlight": "#D4A24C" },
     "slots": { "symbol": "#D95D20", "symbolHighlight": "#F07828", "centerLine": "#D95D20", "win": "#D4A24C", "particle": "#F07828" }
   },
-  "typography": { "heading": "Barlow Condensed, Arial Narrow, sans-serif", "body": "Inter, Arial, sans-serif", "sizes": { "xs": "0.625rem", "sm": "0.75rem", "md": "1rem", "lg": "1.5rem", "xl": "2.5rem" }, "weights": { "regular": 400, "medium": 500, "bold": 700, "black": 900 }, "lineHeights": { "compact": 1, "normal": 1.4 } },
+  "typography": { "heading": "Bungee, Barlow Condensed, Arial Narrow, sans-serif", "body": "Rajdhani, Inter, Arial, sans-serif", "sizes": { "xs": "0.625rem", "sm": "0.75rem", "md": "1rem", "lg": "1.5rem", "xl": "2.5rem" }, "weights": { "regular": 400, "medium": 500, "bold": 700, "black": 900 }, "lineHeights": { "compact": 1, "normal": 1.4 } },
   "layout": { "spacing": { "xs": "0.25rem", "sm": "0.5rem", "md": "1rem", "lg": "1.5rem", "xl": "2rem" }, "radii": { "sm": "0.5rem", "md": "0.875rem", "lg": "1.5rem", "pill": "999px" }, "borders": { "subtle": "1px", "strong": "2px" }, "dimensions": { "logoMaxWidth": "15rem", "contentMaxWidth": "112rem", "cabinetMaxWidth": "66rem", "sidePanelMin": "12rem", "symbolInset": 0.12 }, "breakpoints": { "phone": 560, "tablet": 900, "desktop": 1200 } },
   "effects": { "shadows": { "cabinet": "0 28px 72px rgba(0, 0, 0, 0.56)", "button": "0 6px 0 #A63C16", "panel": "0 20px 48px rgba(0, 0, 0, 0.38)", "inset": "inset 0 1px 0 rgba(242, 240, 235, 0.18), inset 0 -18px 40px rgba(0, 0, 0, 0.34)" }, "gradients": { "cabinet": "linear-gradient(145deg, #2B2B2B, #101010 55%, #1C1C1C)", "button": "linear-gradient(180deg, #F07828, #D95D20)", "panel": "linear-gradient(155deg, rgba(43, 43, 43, 0.88), rgba(16, 16, 16, 0.94))", "metal": "linear-gradient(135deg, #B8BCC2, #2B2B2B 18%, #101010 52%, #B8BCC2)" }, "opacities": { "ambient": 0.18, "metal": 0.72, "overlay": 0.88, "reflection": 0.4 }, "glow": { "ambientBlur": 70, "accentBlur": 22 }, "controls": { "buttonScale": 1.02, "disabledOpacity": 0.7, "panelTilt": 1.5, "markOpacity": 0.82, "sparkCount": 18 } },
   "motion": { "durations": { "fast": 0.16, "normal": 0.34, "slow": 0.72, "ambient": 2.4 }, "easing": { "standard": "power2.out", "decelerate": "power3.in", "bounce": "back.out(2.4)", "reveal": "back.out(1.7)" }, "slots": { "acceleration": 0.34, "speed": 43, "stopDelay": 0.52, "stopAt": 0.92, "deceleration": 0.48, "bounce": 0.22 }, "reducedMotionMultiplier": 0.35 }
