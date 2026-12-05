@@ -4,7 +4,7 @@
   "style": "amber neon arcade",
   "colors": {
     "primitive": { "background": "#101010", "surface": "#1C1C1C", "surfaceSecondary": "#2B2B2B", "primary": "#D95D20", "primaryHover": "#F07828", "primaryDark": "#A63C16", "brandAccent": "#C51F26", "metallic": "#B8BCC2", "textPrimary": "#F2F0EB", "goldAccent": "#D4A24C" },
-    "semantic": { "page": "#101010", "surface": "#1C1C1C", "reel": "#2B2B2B", "text": "#F2F0EB", "textMuted": "#B8BCC2", "accent": "#D95D20", "accentStrong": "#F07828", "accentDark": "#A63C16", "brand": "#C51F26", "metal": "#B8BCC2", "highlight": "#D4A24C" },
+    "semantic": { "page": "#101010", "surface": "#1C1C1C", "reel": "#2A160E", "text": "#F2F0EB", "textMuted": "#B8BCC2", "accent": "#D95D20", "accentStrong": "#F07828", "accentDark": "#A63C16", "brand": "#C51F26", "metal": "#B8BCC2", "highlight": "#D4A24C" },
     "slots": { "symbol": "#D95D20", "symbolHighlight": "#F07828", "centerLine": "#D95D20", "win": "#D4A24C", "particle": "#F07828" }
   },
   "typography": { "heading": "Bungee, Barlow Condensed, Arial Narrow, sans-serif", "body": "Rajdhani, Inter, Arial, sans-serif", "sizes": { "xs": "0.625rem", "sm": "0.75rem", "md": "1rem", "lg": "1.5rem", "xl": "2.5rem" }, "weights": { "regular": 400, "medium": 500, "bold": 700, "black": 900 }, "lineHeights": { "compact": 1, "normal": 1.4 } },
