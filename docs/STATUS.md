@@ -12,7 +12,7 @@ Fecha de inicialización: 2026-12-03.
 - Catálogo de recursos y carpetas de assets preparados para arte definitivo.
 - Paquetes compartidos `@casino-garage/theme` y `@casino-garage/assets`; interfaz adaptada al tema Garage Bar, recursos oficiales y cuadrícula 3×5.
 - Composición responsive con paneles industriales laterales, canvas Pixi redimensionable y los 17 símbolos del manifiesto.
-- Producción preparada para Cloudflare Tunnel en `127.0.0.1:3085`, con healthchecks y volumen SQLite persistente.
+- Producción preparada para Cloudflare Tunnel en `127.0.0.1:3083`, con healthchecks y volumen SQLite persistente.
 - Experiencia Mobile First: tablero 3×5, áreas seguras móviles, controles táctiles y modalidades separadas de azar/demo programada simulada.
 
 ## Pendiente

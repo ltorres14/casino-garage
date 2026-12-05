@@ -12,9 +12,9 @@ SQLite reduce operación durante la demo. Los datos se ubicarán en un volumen D
 
 Se reutilizará posteriormente la presentación Pixi/GSAP de tragamonedas. No se trasladará la selección de resultados de Amigos Slots porque es cliente y dirige artificialmente victorias y pérdidas.
 
-## 2026-12-03 — Puerto de publicación 3085
+## 2026-12-04 — Puerto de publicación 3083
 
-La composición de producción publica Nginx exclusivamente en `127.0.0.1:3085`, que coincide con el servicio interno de Cloudflare Tunnel. La API y SQLite no se exponen al host.
+La composición de producción publica Nginx exclusivamente en `127.0.0.1:3083`, que coincide con el servicio interno de Cloudflare Tunnel. La API y SQLite no se exponen al host.
 
 ## 2026-12-03 — Identidad THE GARAGE PUB y manifiesto de recursos
 
