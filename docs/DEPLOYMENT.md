@@ -1,6 +1,6 @@
 # Despliegue
 
-El destino es `casino-garage.torreconecta.site`. Cloudflare Tunnel `torreconecta-robert` ya debe dirigir el subdominio a `http://127.0.0.1:3085`; el repositorio no contiene ni gestiona sus credenciales.
+El destino es `casino-garage.torreconecta.site`. Cloudflare Tunnel `torreconecta-tunnel` ya dirige el subdominio a `http://127.0.0.1:3085`; el repositorio no contiene ni gestiona sus credenciales.
 
 ## Prevalidación
 
