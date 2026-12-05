@@ -1,8 +1,9 @@
 import { Application, Assets, BlurFilter, Container, Graphics, Sprite, Texture } from 'pixi.js';
 import { gsap } from 'gsap';
 import { theme, toPixiPalette } from '@casino-garage/theme';
-import { SLOT_COLUMNS, SLOT_PRESENTATION, SLOT_ROWS, slotSymbols } from '../config/game.js';
+import { activeRow, SLOT_COLUMNS, SLOT_PRESENTATION, SLOT_ROWS, slotSymbols } from '../config/game.js';
 import { slotAnimation } from '../config/animation.js';
+import { getCellBounds, type CellPosition } from './boardGeometry.js';
 import type { SlotGrid, SlotSymbol } from '../types.js';
 
 type Reel = { container: Container; strip: Container; mask: Graphics; blur: BlurFilter; velocity: number; offset: number };
@@ -102,8 +103,8 @@ export class SlotMachine {
   private drawCenterLine(): void {
     if (!this.stage || !this.cellWidth) return;
     this.centerLine?.destroy();
-    const y = this.viewportOffset + this.cellHeight + 4;
-    this.centerLine = new Graphics().roundRect(4, y, this.cellWidth * SLOT_COLUMNS - 8, this.cellHeight - 8, 13).stroke({ color: pixiTheme.centerLine, width: 3, alpha: theme.effects.opacities.metal }).fill({ color: pixiTheme.centerLine, alpha: 0.06 });
+    const bounds = getCellBounds(this.boardMetrics(), { row: activeRow(), column: 0 });
+    this.centerLine = new Graphics().roundRect(4, bounds.y + 4, bounds.width * SLOT_COLUMNS - 8, bounds.height - 8, 13).stroke({ color: pixiTheme.centerLine, width: 3, alpha: theme.effects.opacities.metal }).fill({ color: pixiTheme.centerLine, alpha: 0.06 });
     this.stage.addChildAt(this.centerLine, SLOT_COLUMNS);
   }
 
@@ -140,14 +141,18 @@ export class SlotMachine {
     else gsap.to(this.centerLine, { alpha: 1, duration: 0.25 * multiplier, ease: 'sine.out' });
   }
 
-  public celebrate(): void {
+  public celebrate(winningCells: readonly CellPosition[]): void {
     if (this.options.reducedMotion || !this.cellWidth) return;
-    const y = this.viewportOffset + this.cellHeight;
-    const glows = this.reels.map((_, column) => { const glow = new Graphics().roundRect(column * this.cellWidth + 8, y + 8, this.cellWidth - 16, this.cellHeight - 16, 14).stroke({ color: pixiTheme.win, width: 5, alpha: 0.95 }); this.highlights.addChild(glow); return glow; });
+    const cells = winningCells.map((position) => getCellBounds(this.boardMetrics(), position));
+    const glows = cells.map((bounds) => { const inset = Math.min(bounds.width, bounds.height) * 0.08; const glow = new Graphics().roundRect(bounds.x + inset, bounds.y + inset, bounds.width - inset * 2, bounds.height - inset * 2, Math.min(14, bounds.width * 0.14)).stroke({ color: pixiTheme.win, width: Math.max(3, bounds.width * 0.05), alpha: 0.95 }); this.highlights.addChild(glow); return glow; });
+    if (!cells.length) return;
+    const particleOrigin = cells.reduce((origin, bounds) => ({ x: origin.x + bounds.x + bounds.width / 2, y: origin.y + bounds.y + bounds.height / 2 }), { x: 0, y: 0 });
+    particleOrigin.x /= cells.length; particleOrigin.y /= cells.length;
     const sparkCount = theme.effects.controls.sparkCount ?? 18;
-    Array.from({ length: sparkCount }, (_, index) => { const particle = new Graphics().circle(0, 0, 2 + (index % 3)).fill(index % 2 ? pixiTheme.particle : pixiTheme.win); particle.x = this.cellWidth * 1.5; particle.y = y + this.cellHeight / 2; this.particles.addChild(particle); gsap.to(particle, { x: particle.x + (index - sparkCount / 2) * 18, y: particle.y - 35 - (index % 5) * 18, alpha: 0, duration: theme.motion.durations.slow + (index % 3) * 0.1, ease: theme.motion.easing.standard }); });
+    Array.from({ length: sparkCount }, (_, index) => { const particle = new Graphics().circle(0, 0, 2 + (index % 3)).fill(index % 2 ? pixiTheme.particle : pixiTheme.win); particle.x = particleOrigin.x; particle.y = particleOrigin.y; this.particles.addChild(particle); gsap.to(particle, { x: particle.x + (index - sparkCount / 2) * 18, y: particle.y - 35 - (index % 5) * 18, alpha: 0, duration: theme.motion.durations.slow + (index % 3) * 0.1, ease: theme.motion.easing.standard }); });
     gsap.to(glows, { alpha: 0.2, duration: 0.42, repeat: 3, yoyo: true, ease: 'sine.inOut' });
   }
+  private boardMetrics() { return { columns: SLOT_COLUMNS, rows: SLOT_ROWS, cellWidth: this.cellWidth, cellHeight: this.cellHeight, viewportOffset: this.viewportOffset }; }
   private clearEffects(): void { gsap.killTweensOf(this.highlights.children); gsap.killTweensOf(this.particles.children); this.highlights.removeChildren(); this.particles.removeChildren(); }
   public destroy(): void {
     this.resizeObserver.disconnect();

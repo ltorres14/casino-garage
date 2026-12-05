@@ -5,7 +5,7 @@ import { slotGrid } from '@casino-garage/shared/slot-grid';
 import { CreditCounter } from '../games/slots/components/CreditCounter.js';
 import { ResultOverlay } from '../games/slots/components/ResultOverlay.js';
 import { SlotBoard } from '../games/slots/components/SlotBoard.js';
-import { SLOT_DEMO, initialCredits } from '../games/slots/config/game.js';
+import { activeRow, SLOT_COLUMNS, SLOT_DEMO, initialCredits } from '../games/slots/config/game.js';
 import { createProgrammedDemoSpin, createSimulatedGrid, createSimulatedSpin } from '../games/slots/logic/simulation.js';
 import type { SlotMachine } from '../games/slots/pixi/SlotMachine.js';
 import type { SlotGrid, SpinResult } from '../games/slots/types.js';
@@ -56,7 +56,7 @@ export function SlotsDemoPage() {
     } else next = createSimulatedSpin();
     try {
       await machineRef.current.spin(next.grid);
-      if (next.winning) { machineRef.current.celebrate(); setCredits((current) => current + 25); }
+      if (next.winning) { machineRef.current.celebrate(Array.from({ length: SLOT_COLUMNS }, (_, column) => ({ row: activeRow(), column }))); setCredits((current) => current + 25); }
       else setCredits((current) => Math.max(0, current - 5));
       setProgrammedWin(programmed);
       setResult(next.winning);

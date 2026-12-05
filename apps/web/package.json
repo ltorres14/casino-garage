@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
-    "test": "tsx --test src/games/slots/logic/simulation.test.ts src/theme-adapter.test.ts src/assets-manifest.test.ts"
+    "test": "tsx --test src/games/slots/logic/simulation.test.ts src/games/slots/pixi/boardGeometry.test.ts src/theme-adapter.test.ts src/assets-manifest.test.ts"
   },
   "dependencies": {
     "@casino-garage/assets": "*",

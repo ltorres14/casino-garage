@@ -1,10 +1,9 @@
-import { SLOT_COLUMNS, SLOT_DEMO, SLOT_ROWS, slotSymbols } from '../config/game.js';
+import { activeRow, SLOT_COLUMNS, SLOT_DEMO, SLOT_ROWS, slotSymbols } from '../config/game.js';
 import type { SlotGrid, SlotSymbol, SpinResult } from '../types.js';
 
 export type DemoSpinResult = SpinResult & { programmed: boolean; scheduledSpin: number };
 
 function pickSymbol(random = Math.random): SlotSymbol { return slotSymbols[Math.floor(random() * slotSymbols.length)]!; }
-function activeRow(): number { return Math.floor(SLOT_ROWS / 2); }
 function isWinningGrid(grid: SlotGrid): boolean {
   const center = grid[activeRow()] ?? [];
   return center.length === SLOT_COLUMNS && center.every((symbol) => symbol.id === center[0]?.id);
