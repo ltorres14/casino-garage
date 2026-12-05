@@ -30,7 +30,7 @@ services:
       dockerfile: Dockerfile
       target: web
     ports:
-      - "127.0.0.1:${CASINO_GARAGE_PORT:-3083}:80"
+      - "127.0.0.1:${CASINO_GARAGE_PORT:-3085}:80"
     depends_on:
       api:
         condition: service_healthy

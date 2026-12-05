@@ -39,4 +39,4 @@ La identidad se consume desde `@casino-garage/theme`; `packages/assets/manifest.
 
 ## Producción
 
-Docker Compose publica únicamente la web en `127.0.0.1:3083`; la API y SQLite permanecen internos. Cloudflare Tunnel `torreconecta-tunnel` apunta `casino-garage.torreconecta.site` a esa dirección. Consulte [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) para actualización y rollback.
+Docker Compose publica únicamente la web en `127.0.0.1:3085`; la API y SQLite permanecen internos. Cloudflare Tunnel `torreconecta-robert` debe apuntar `casino-garage.torreconecta.site` a esa dirección. Consulte [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) para actualización y rollback.

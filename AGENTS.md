@@ -34,7 +34,7 @@ Sólo `C:\projects\casino-garage` está autorizado para modificaciones. `C:\proj
 ## Despliegue
 
 - No desplegar ni modificar DNS, servicios o infraestructura sin autorización explícita.
-- El subdominio previsto es `casino-garage.torreconecta.site`; el puerto local publicado es 3083 y debe permanecer enlazado sólo a `127.0.0.1` para Cloudflare Tunnel.
+- El subdominio previsto es `casino-garage.torreconecta.site`; el puerto local publicado es 3085 y debe permanecer enlazado sólo a `127.0.0.1` para Cloudflare Tunnel.
 - Seguir `docs/DEPLOYMENT.md`; conservar un artefacto o imagen previa para rollback.
 
 ## Referencia Amigos Slots
